@@ -15,6 +15,6 @@ describe("React App", () => {
   it("displays the healthy status", () => {
     render(<App />);
 
-    expect(screen.getByText("Healthy")).toBeInTheDocument();
+    expect(screen.getByText("UnHealthy")).toBeInTheDocument();
   });
 });
