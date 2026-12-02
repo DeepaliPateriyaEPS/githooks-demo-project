@@ -15,7 +15,7 @@ function App() {
         Application Status: <strong>{status}</strong>
       </p>
 
-      <p>React test application is running successfully!</p>
+      <p>React application is running successfully!</p>
     </div>
   );
 }

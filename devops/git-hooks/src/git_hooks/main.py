@@ -28,7 +28,7 @@ def main():
     try:
         repo_root = get_repo_root()
 
-        print("\nGit Hooks Validation Engine")
+        print("\nMONOREPO GIT HOOKS ENGINE")
         print(f"Action: {args.action.upper()}")
 
         if args.action == "build":
@@ -36,21 +36,20 @@ def main():
         else:
             changed_files = get_pushed_files(repo_root)
 
-        print("\nChanged files:")
-
         if not changed_files:
-            print("No changed files detected.")
+            print("\nNo changed files detected.")
+            print("Nothing to validate.")
             return 0
-
-        for file_path in sorted(changed_files):
-            print(f"  - {file_path}")
 
         affected_apps = detect_applications(changed_files)
 
-        print("\nAffected applications:")
+        print(f"\nChanged files detected: {len(changed_files)}")
+        print(f"Affected applications: {len(affected_apps)}")
 
-        for app in affected_apps:
-            print(f"  - {app}")
+        if not affected_apps:
+            print("\nNo application directories were affected.")
+            print("Nothing to validate.")
+            return 0
 
         success = run_applications(
             repo_root,
@@ -58,12 +57,7 @@ def main():
             args.action,
         )
 
-        if not success:
-            print("\nValidation failed.")
-            return 1
-
-        print("\nAll validations passed.")
-        return 0
+        return 0 if success else 1
 
     except Exception as error:
         print(f"\nERROR: {error}")
