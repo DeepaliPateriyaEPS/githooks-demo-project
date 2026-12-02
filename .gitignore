@@ -1,0 +1,52 @@
+
+# ==============================
+# .NET
+# ==============================
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# ==============================
+# Python / FastAPI / DevOps
+# ==============================
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/.venv/
+**/venv/
+
+# ==============================
+# Node.js / React / Angular
+# ==============================
+**/node_modules/
+**/dist/
+**/coverage/
+**/.angular/
+**/.vite/
+
+# ==============================
+# Environment files / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Logs
+# ==============================
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# Build / Temporary files
+# ==============================
+*.tmp
+*.bak
+# VS Code
+.vscode/
